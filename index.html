@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【展氏新解】電化學與原電池：電池發展、鋅銅電池、鹽橋影響與半電池電位</title>
+  <meta name="description" content="高三化學選修：賈法尼與伏打堆電池、鋅銅（丹尼爾）電池放電與離子遷移、鹽橋選擇與勒沙特列原理對電動勢的影響，以及半電池電位與惰性電極替換。">
+  <meta property="og:title" content="【展氏新解】電化學與原電池：電池發展、鋅銅電池、鹽橋影響與半電池電位">
+  <meta property="og:description" content="① 賈法尼＆伏打堆 · ② 鋅銅電池放電（鋅河入海流） · ③ 鹽橋選擇與勒沙特列 · ④ 半電池電位與 C/Pt 電極替換">
+  <style>
+    :root {
+      --bg-board: #142c1f;
+      --board-frame: #3d2314;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --chalk-yellow: #fde047;
+      --chalk-cyan: #67e8f9;
+      --chalk-orange: #fdba74;
+      --chalk-green: #86efac;
+      --chalk-red: #f87171;
+      --chalk-pink: #f472b6;
+      --chalk-purple: #c084fc;
+      --highlight-bg: rgba(253, 224, 71, 0.18);
+      --section-box-bg: rgba(0, 0, 0, 0.22);
+      --reaction-bg: rgba(0, 0, 0, 0.35);
+      --diagram-bg: rgba(8, 22, 15, 0.72);
+      --table-th-bg: rgba(255, 255, 255, 0.1);
+      --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --gold-glow: 0 0 8px rgba(253, 224, 71, 0.55);
+
+      --ext-card-bg: #131a2e;
+      --ext-card-border: #3b4261;
+      --ext-title: #c084fc;
+      --ext-badge-bg: rgba(192, 132, 252, 0.18);
+      --ext-badge-border: #a855f7;
+      --ext-inner-box: rgba(0, 0, 0, 0.3);
+    }
+
+    body.theme-paper {
+      --bg-board: #ffffff;
+      --board-frame: #94a3b8;
+      --card-bg: #f8fafc;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --chalk-yellow: #92400e;
+      --chalk-cyan: #0284c7;
+      --chalk-orange: #c2410c;
+      --chalk-green: #15803d;
+      --chalk-red: #b91c1c;
+      --chalk-pink: #be185d;
+      --chalk-purple: #7e22ce;
+      --highlight-bg: #fef3c7;
+      --section-box-bg: #f1f5f9;
+      --reaction-bg: #e2e8f0;
+      --diagram-bg: #f1f5f9;
+      --table-th-bg: #e2e8f0;
+      --box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --gold-glow: none;
+
+      --ext-card-bg: #f5f3ff;
+      --ext-card-border: #c7d2fe;
+      --ext-title: #4338ca;
+      --ext-badge-bg: #ede9fe;
+      --ext-badge-border: #6366f1;
+      --ext-inner-box: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body {
+      background-color: #08100c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      padding: 8px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-wrap: pretty;
+    }
+
+    body.theme-paper { background-color: #e2e8f0; }
+
+    .chem-nowrap { white-space: nowrap; }
+    .gold-val {
+      color: var(--chalk-yellow);
+      font-weight: 900;
+      text-shadow: var(--gold-glow);
+      white-space: nowrap;
+    }
+
+    /* 板書底線樣式 */
+    .chalk-u {
+      display: inline-block;
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 2px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .board-tag-box {
+      display: inline-block;
+      border: 1.5px solid currentColor;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 1680px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.theme-paper .toolbar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .toolbar-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar-title { font-weight: 700; font-size: 0.88rem; }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+
+    .btn {
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    .btn-primary { background: #2563eb !important; color: #ffffff !important; border-color: #3b82f6 !important; }
+
+    .board-container {
+      width: 100%;
+      max-width: 1680px;
+      background-color: var(--bg-board);
+      border: 8px solid var(--board-frame);
+      border-radius: 14px;
+      box-shadow: var(--box-shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) { .board-container { border-width: 5px; padding: 8px; } }
+
+    .board-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--card-border);
+      padding-bottom: 10px;
+    }
+
+    .main-title-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .board-header h1 {
+      font-size: clamp(1.18rem, 3.1vw, 1.58rem);
+      letter-spacing: 1.5px;
+      color: var(--chalk-yellow);
+      font-weight: 900;
+    }
+
+    .badge-pill {
+      font-size: 0.76rem;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--chalk-yellow);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* 4 欄大黑板架構 */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1280px) { .board-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .board-grid { grid-template-columns: 1fr; } }
+
+    .col-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .col-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--chalk-yellow);
+      border-bottom: 2px solid rgba(253, 224, 71, 0.45);
+      padding-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .section-box {
+      background: var(--section-box-bg);
+      border-left: 3px solid var(--chalk-yellow);
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      line-height: 1.58;
+    }
+
+    .sub-head {
+      font-weight: 900;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+      font-size: 0.83rem;
+      letter-spacing: 0.3px;
+    }
+    body.theme-paper .sub-head { color: #1e293b; }
+
+    .reaction-box {
+      background: var(--reaction-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: 0.75rem;
+      line-height: 1.58;
+      letter-spacing: -0.2px;
+    }
+
+    .eq-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* 詩詞梗與半反應對照卡 */
+    .poem-card {
+      background: rgba(253, 224, 71, 0.08);
+      border: 1px dashed var(--chalk-yellow);
+      border-radius: 7px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    body.theme-paper .poem-card {
+      background: #fffbeb;
+    }
+    .poem-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.74rem;
+    }
+    .poem-verse {
+      color: var(--chalk-yellow);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    /* 欄位四：半電池垂直相加對齊格 */
+    .half-add-grid {
+      display: grid;
+      grid-template-columns: 20px minmax(145px, 1fr) minmax(88px, auto);
+      align-items: center;
+      row-gap: 4px;
+      column-gap: 4px;
+      font-size: clamp(0.7rem, 2.3vw, 0.77rem);
+      white-space: nowrap;
+    }
+    .half-add-grid .sum-line {
+      grid-column: 1 / -1;
+      border-top: 1.5px solid var(--chalk-yellow);
+      margin: 2px 0;
+    }
+
+    .cell-notation {
+      background: rgba(103, 232, 249, 0.08);
+      border: 1px solid var(--chalk-cyan);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans TC", monospace;
+      font-size: 0.74rem;
+      line-height: 1.65;
+    }
+
+    .note-pill {
+      display: block;
+      text-align: center;
+      padding: 5px 7px;
+      border-radius: 4px;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      font-size: 0.74rem;
+      line-height: 1.48;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    /* 內嵌 SVG 容器 */
+    .diagram-slot {
+      width: 100%;
+      background-color: var(--diagram-bg);
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .diagram-slot svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-text { fill: var(--text-main); font-size: 12px; font-weight: 700; font-family: "Noto Sans TC", sans-serif; }
+    .svg-text-sub { fill: var(--text-sub); font-size: 10px; font-weight: 600; font-family: "Noto Sans TC", sans-serif; }
+    .svg-chem { fill: var(--text-main); font-size: 13px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans TC", monospace; }
+
+    .diagram-caption {
+      font-size: 0.71rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* 延伸思維專區響應式排版（2x2 格） */
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .ext-grid { grid-template-columns: 1fr; }
+    }
+
+    /* 迷你表格 */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.73rem;
+      margin-top: 2px;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--card-border);
+      padding: 4px 5px;
+      text-align: center;
+    }
+    .mini-table th {
+      background: var(--table-th-bg);
+      color: var(--chalk-yellow);
+      font-weight: 800;
+    }
+
+    /* 挖空模式樣式 */
+    .cloze { transition: background-color 0.2s ease, color 0.2s ease; cursor: default; }
+    body.cloze-mode .cloze {
+      background: #475569 !important;
+      color: transparent !important;
+      text-shadow: none !important;
+      border-radius: 4px;
+      padding: 0 4px;
+      margin: 0 1px;
+      cursor: pointer !important;
+      user-select: none;
+      border: 1px dashed var(--chalk-yellow) !important;
+      display: inline-block;
+      vertical-align: baseline;
+      min-width: 1.5em;
+      text-align: center;
+    }
+    body.cloze-mode.theme-paper .cloze { background: #cbd5e1 !important; border: 1px dashed #475569 !important; }
+    body.cloze-mode .cloze.revealed {
+      background: var(--highlight-bg) !important;
+      color: inherit !important;
+      border: 1.5px solid var(--chalk-green) !important;
+      cursor: pointer !important;
+    }
+
+    /* 測驗 Modal */
+    .quiz-modal {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: none;
+      overflow-y: auto;
+      padding: 16px 8px;
+    }
+    .quiz-modal.active { display: flex; justify-content: center; align-items: flex-start; }
+    .quiz-card-container {
+      background: #0f172a; border: 2px solid #334155; border-radius: 12px;
+      width: 100%; max-width: 860px; color: #f8fafc; padding: 16px; margin: auto;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+    body.theme-paper .quiz-card-container { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #475569; padding-bottom: 10px; gap: 8px; flex-wrap: wrap;
+    }
+    .quiz-stats-bar {
+      display: flex; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.06); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+    }
+    body.theme-paper .quiz-stats-bar { background: #f1f5f9; }
+    .question-block {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid #334155; border-radius: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    body.theme-paper .question-block { background: #f8fafc; border-color: #e2e8f0; }
+    .q-badge { font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #3b82f6; color: #fff; width: fit-content; }
+    .option-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-btn {
+      text-align: left; padding: 8px 12px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid #475569; color: inherit; cursor: pointer; font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+    body.theme-paper .opt-btn { background: #ffffff; border-color: #cbd5e1; }
+    .opt-btn.correct { background: #14532d !important; border-color: #22c55e !important; color: #86efac !important; font-weight: bold; }
+    body.theme-paper .opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+    .opt-btn.wrong { background: #7f1d1d !important; border-color: #ef4444 !important; color: #fca5a5 !important; font-weight: bold; }
+    body.theme-paper .opt-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+    .expl-box {
+      margin-top: 4px; padding: 8px; background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 0.82rem; display: none; line-height: 1.5;
+    }
+    body.theme-paper .expl-box { background: #f1f5f9; }
+    .expl-box.show { display: block; }
+
+    .footer {
+      text-align: center; padding: 14px 0 6px 0; border-top: 1px dashed var(--card-border);
+      font-size: 0.8rem; color: var(--text-sub); display: flex; flex-direction: column; gap: 4px; align-items: center;
+    }
+    .footer-copyright { font-weight: 800; color: var(--chalk-yellow); letter-spacing: 1px; }
+
+    @media print {
+      .toolbar, .quiz-modal { display: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .board-container { border: none !important; box-shadow: none !important; max-width: 100% !important; }
+      @page { size: A4 landscape; margin: 4mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 控制工具列 -->
+  <div class="toolbar">
+    <div class="toolbar-title-wrap">
+      <span class="brand-tag">展氏新解</span>
+      <span class="toolbar-title">電化學與原電池：電池發展、鋅銅電池、鹽橋影響與半電池電位</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="openQuiz()">📝 進入隨堂測驗</button>
+      <button class="btn" onclick="toggleTheme()">🎨 切換黑板/紙本模式</button>
+      <button class="btn" onclick="toggleCloze()">✏️ 課堂挖空複習</button>
+      <button class="btn" onclick="window.print()">🖨️ 列印 A4 講義</button>
+    </div>
+  </div>
+
+  <div class="board-container">
+
+    <!-- 頂部黑板標題 -->
+    <div class="board-header">
+      <div class="main-title-wrap">
+        <span class="brand-tag" style="font-size:0.95rem; padding:3px 8px;">展氏新解</span>
+        <h1>電化學與原電池：電池發展、鋅銅（丹尼爾）電池與鹽橋電位</h1>
+        <span class="badge-pill">① 賈法尼＆伏打堆 · ② 鋅銅電池放電與鹽橋 · ③ 鹽橋選擇與勒沙特列 · ④ 半電池電位與 C/Pt 電極替換</span>
+      </div>
+    </div>
+
+    <!-- 四大核心欄位 -->
+    <div class="board-grid">
+
+      <!-- 欄位一：電池的發展與丹尼爾基本架構 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>一、電池的發展與基本構造</span>
+          <span style="font-size:0.72rem; opacity:0.85;">賈法尼 → 伏打 → 丹尼爾</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-green);">
+          <div class="sub-head" style="color:var(--chalk-green);">1. 賈法尼電池（動物電的意外發現）</div>
+          <div style="font-size:0.76rem; line-height:1.58;">
+            兩種不同金屬（<b style="color:var(--chalk-cyan);">Ag</b>、<b style="color:var(--chalk-orange);">Cu</b>）同時接觸青蛙腿，以青蛙<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">體液（電解質）</span>導電產生微弱電流使蛙腿抽動。
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 1：賈法尼青蛙腿 × 伏打堆電池 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 182" role="img" aria-label="電池發展示意圖：上方為賈法尼電池（銀與銅金屬夾住含體液電解質的青蛙），下方為伏打堆電池（鋅板與銀板間夾食鹽水濕抹布串聯點亮燈泡）">
+            <!-- 上半部：賈法尼電池 -->
+            <rect x="6" y="4" width="318" height="72" rx="6" fill="rgba(134,239,172,0.06)" stroke="var(--chalk-green)" stroke-width="1.1" />
+            <text x="14" y="20" class="svg-text-sub" style="fill:var(--chalk-green); font-size:9.5px; font-weight:900;">① 賈法尼電池</text>
+
+            <!-- 簡筆青蛙輪廓 -->
+            <ellipse cx="76" cy="48" rx="30" ry="14" fill="rgba(134,239,172,0.18)" stroke="var(--chalk-green)" stroke-width="1.4" />
+            <circle cx="52" cy="39" r="5" fill="var(--diagram-bg)" stroke="var(--chalk-green)" stroke-width="1.3" />
+            <circle cx="51" cy="38" r="1.6" fill="var(--chalk-yellow)" />
+            <path d="M 98 44 Q 118 38 124 48 Q 116 56 100 54" fill="none" stroke="var(--chalk-green)" stroke-width="1.5" />
+            <path d="M 102 52 Q 116 64 128 58" fill="none" stroke="var(--chalk-green)" stroke-width="1.5" />
+
+            <!-- Ag 與 Cu 金屬夾 -->
+            <line x1="122" y1="45" x2="178" y2="26" stroke="var(--chalk-cyan)" stroke-width="2" />
+            <line x1="122" y1="53" x2="178" y2="57" stroke="var(--chalk-orange)" stroke-width="2" />
+            <line x1="178" y1="26" x2="178" y2="57" stroke="var(--chalk-yellow)" stroke-width="1.4" stroke-dasharray="3,2" />
+            <text x="158" y="23" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.5px;">Ag</text>
+            <text x="158" y="70" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">Cu</text>
+
+            <text x="200" y="40" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.5px; font-weight:800;">體液（電解質）</text>
+            <text x="200" y="55" class="svg-text-sub" style="font-size:8.6px;">兩活性不同金屬＋電解質</text>
+            <text x="200" y="67" class="svg-text-sub" style="font-size:8.6px;">⇒ 形成迴路產生電流</text>
+
+            <!-- 下半部：伏打堆電池 -->
+            <rect x="6" y="82" width="318" height="96" rx="6" fill="rgba(103,232,249,0.06)" stroke="var(--chalk-cyan)" stroke-width="1.1" />
+            <text x="14" y="98" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:9.5px; font-weight:900;">② 伏打(堆)電池（串聯增壓）</text>
+
+            <!-- 左側燈泡與導線 -->
+            <polyline points="112,107 52,107 52,126" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.4" />
+            <polyline points="112,167 52,167 52,148" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.4" />
+            <circle cx="52" cy="137" r="11" fill="rgba(253,224,71,0.22)" stroke="var(--chalk-yellow)" stroke-width="1.5" />
+            <path d="M 47 137 Q 52 130 57 137" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.3" />
+            <!-- 燈泡光芒 -->
+            <line x1="35" y1="137" x2="28" y2="137" stroke="var(--chalk-yellow)" stroke-width="1.2" />
+            <line x1="39" y1="125" x2="34" y2="120" stroke="var(--chalk-yellow)" stroke-width="1.2" />
+            <line x1="39" y1="149" x2="34" y2="154" stroke="var(--chalk-yellow)" stroke-width="1.2" />
+
+            <!-- 堆疊板：Zn / 濕抹布 / Ag 重複兩組 -->
+            <rect x="112" y="103" width="56" height="8" rx="1.5" fill="rgba(103,232,249,0.55)" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <rect x="116" y="113" width="48" height="6" rx="1" fill="rgba(253,224,71,0.35)" stroke="var(--chalk-yellow)" stroke-width="0.9" stroke-dasharray="2,1" />
+            <rect x="112" y="121" width="56" height="8" rx="1.5" fill="rgba(253,186,116,0.55)" stroke="var(--chalk-orange)" stroke-width="1" />
+
+            <rect x="112" y="135" width="56" height="8" rx="1.5" fill="rgba(103,232,249,0.55)" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <rect x="116" y="145" width="48" height="6" rx="1" fill="rgba(253,224,71,0.35)" stroke="var(--chalk-yellow)" stroke-width="0.9" stroke-dasharray="2,1" />
+            <rect x="112" y="153" width="56" height="8" rx="1.5" fill="rgba(253,186,116,0.55)" stroke="var(--chalk-orange)" stroke-width="1" />
+            <line x1="112" y1="167" x2="168" y2="167" stroke="var(--chalk-orange)" stroke-width="2" />
+
+            <!-- 右側標示 -->
+            <line x1="170" y1="107" x2="192" y2="107" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <text x="196" y="111" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10px;">Zn 板（負極）</text>
+
+            <line x1="166" y1="116" x2="192" y2="128" stroke="var(--chalk-yellow)" stroke-width="1" />
+            <text x="196" y="131" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9px; font-weight:800;">NaCl(aq) 濕抹布</text>
+            <text x="196" y="143" class="svg-text-sub" style="font-size:8.4px;">（浸潤電解質導電）</text>
+
+            <line x1="170" y1="157" x2="192" y2="161" stroke="var(--chalk-orange)" stroke-width="1" />
+            <text x="196" y="164" class="svg-chem" style="fill:var(--chalk-orange); font-size:10px;">Ag 板（正極）</text>
+          </svg>
+          <div class="diagram-caption">圖 1：賈法尼青蛙腿（上）到伏打堆串聯點燈（下）之演進</div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-cyan);">
+          <div class="sub-head" style="color:var(--chalk-cyan);">2. 伏打堆與丹尼爾電池（鋅銅電池）</div>
+          <div style="font-size:0.76rem; line-height:1.6;">
+            • <b>伏打堆</b>：交錯堆疊 <b style="color:var(--chalk-cyan);">Zn</b>、<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">NaCl(aq) 濕抹布</span>、<b style="color:var(--chalk-orange);">Ag</b>，是史上第一組穩定直流電源。<br>
+            • <b>鋅銅電池（丹尼爾）</b>：改採雙燒杯分離半電池，左側為 <b>Zn / Zn²⁺（導電用）</b>，右側為 <b>Cu / Cu²⁺（導電用）</b>，並以<b>鹽橋</b>連通。
+          </div>
+        </div>
+
+        <div class="note-pill">
+          📌 原電池三要素：兩活性不同導體 ＋ 電解質 ＋ 完整封閉迴路！
+        </div>
+      </div>
+
+      <!-- 欄位二：鋅銅電池放電機制與鹽橋離子遷移 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>二、鋅銅電池放電與鹽橋</span>
+          <span style="font-size:0.72rem; opacity:0.85;">丹尼爾電池核心</span>
+        </div>
+
+        <!-- 黑板經典詩詞口訣盒 -->
+        <div class="poem-card">
+          <div class="poem-row">
+            <span class="chem-nowrap" style="color:var(--chalk-cyan); font-weight:900;">負極(陽極)：Zn → 2e⁻<sup style="color:var(--chalk-yellow);">(經外電路)</sup> ＋ Zn²⁺</span>
+          </div>
+          <div class="poem-row">
+            <span class="poem-verse">📜「白日依山盡，<span class="cloze">鋅河入海流</span>」</span>
+            <span style="font-size:0.69rem; color:var(--text-sub);">Zn 棒逐漸溶解</span>
+          </div>
+          <div style="border-top:1px dotted var(--card-border); margin:1px 0;"></div>
+          <div class="poem-row">
+            <span class="chem-nowrap" style="color:var(--chalk-orange); font-weight:900;">正極(陰極)：2e⁻ ＋ Cu²⁺ → Cu</span>
+          </div>
+          <div class="poem-row">
+            <span class="poem-verse">📜「欲窮千里目，<span class="cloze">更上層樓</span>」</span>
+            <span style="font-size:0.69rem; color:var(--text-sub);">紅褐色 Cu 附著增厚</span>
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 2：完整鋅銅電池放電與鹽橋遷移裝置圖 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 198" role="img" aria-label="鋅銅電池放電裝置圖：電子由負極鋅棒經伏特計流向正極銅棒，鋅離子增加、銅離子減少且硫酸銅褪色，鹽橋中氯離子移向負極、鈉離子移向正極">
+            <defs>
+              <marker id="arr-e-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
+              </marker>
+              <marker id="arr-ion-cyn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
+              </marker>
+              <marker id="arr-ion-org" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-orange)" />
+              </marker>
+            </defs>
+
+            <!-- 頂部外電路與伏特計 -->
+            <polyline points="56,56 56,22 152,22" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" />
+            <polyline points="178,22 274,22 274,56" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" />
+            <circle cx="165" cy="22" r="13" fill="var(--diagram-bg)" stroke="var(--chalk-yellow)" stroke-width="1.7" />
+            <text x="165" y="26" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:12px;">V</text>
+
+            <!-- 電子流向 -->
+            <line x1="196" y1="13" x2="242" y2="13" stroke="var(--chalk-yellow)" stroke-width="1.8" marker-end="url(#arr-e-yel)" />
+            <text x="219" y="9" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.8px;">e⁻ 經外電路</text>
+            <text x="36" y="24" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan); font-size:10.5px;">負(－)</text>
+            <text x="294" y="24" text-anchor="middle" class="svg-text" style="fill:var(--chalk-orange); font-size:10.5px;">正(＋)</text>
+
+            <!-- 左燒杯：Zn / Zn2+ -->
+            <path d="M 28 74 L 28 148 Q 28 154 34 154 L 122 154 Q 128 154 128 148 L 128 74" fill="none" stroke="var(--text-sub)" stroke-width="1.6" />
+            <rect x="30" y="96" width="96" height="56" rx="2" fill="rgba(103,232,249,0.16)" />
+            <!-- Zn 棒（溶解鋸齒示意） -->
+            <path d="M 50 56 L 62 56 L 62 100 L 59 106 L 61 114 L 58 122 L 60 132 L 50 132 L 52 120 L 49 110 L 50 100 Z" fill="rgba(148,163,184,0.8)" stroke="var(--chalk-cyan)" stroke-width="1.3" />
+            <text x="41" y="68" text-anchor="end" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.5px;">Zn</text>
+            <text x="72" y="138" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10px;">Zn²⁺</text>
+
+            <!-- 右燒杯：Cu / Cu2+ -->
+            <path d="M 202 74 L 202 148 Q 202 154 208 154 L 296 154 Q 302 154 302 148 L 302 74" fill="none" stroke="var(--text-sub)" stroke-width="1.6" />
+            <rect x="204" y="96" width="96" height="56" rx="2" fill="rgba(56,189,248,0.28)" />
+            <!-- Cu 棒（泡水處附紅褐色增厚） -->
+            <rect x="268" y="56" width="12" height="76" fill="rgba(234,88,12,0.75)" stroke="var(--chalk-orange)" stroke-width="1.3" />
+            <rect x="265" y="96" width="18" height="37" rx="2" fill="rgba(194,65,12,0.55)" stroke="var(--chalk-red)" stroke-width="1.2" stroke-dasharray="2,1" />
+            <text x="288" y="68" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">Cu</text>
+            <text x="234" y="138" class="svg-chem" style="fill:var(--chalk-orange); font-size:10px;">Cu²⁺</text>
+
+            <!-- U 形鹽橋（NaCl） -->
+            <path d="M 104 114 L 104 62 Q 104 52 114 52 L 216 52 Q 226 52 226 62 L 226 114" fill="none" stroke="var(--chalk-green)" stroke-width="12" stroke-linecap="butt" opacity="0.22" />
+            <path d="M 98 114 L 98 62 Q 98 46 114 46 L 216 46 Q 232 46 232 62 L 232 114" fill="none" stroke="var(--text-sub)" stroke-width="1.4" />
+            <path d="M 110 114 L 110 62 Q 110 58 114 58 L 216 58 Q 220 58 220 62 L 220 114" fill="none" stroke="var(--text-sub)" stroke-width="1.4" />
+            <text x="165" y="42" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:9.8px;">鹽橋 (NaCl)</text>
+
+            <!-- 鹽橋內部陰陽離子流向箭頭 -->
+            <path d="M 152 52 L 114 52 Q 104 52 104 62 L 104 106" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.5" marker-end="url(#arr-ion-cyn)" />
+            <text x="134" y="70" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9px;">Cl⁻</text>
+
+            <path d="M 178 52 L 216 52 Q 226 52 226 62 L 226 106" fill="none" stroke="var(--chalk-orange)" stroke-width="1.5" marker-end="url(#arr-ion-org)" />
+            <text x="196" y="70" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:9px;">Na⁺</text>
+
+            <!-- 底部濃度與顏色變化標註 -->
+            <text x="78" y="172" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.5px;">[Zn²⁺] ↑</text>
+            <text x="78" y="187" text-anchor="middle" class="svg-text-sub" style="font-size:8.6px;">鋅棒變輕、溶解</text>
+
+            <text x="252" y="172" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">[Cu²⁺] ↓</text>
+            <text x="252" y="187" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-pink); font-size:8.6px; font-weight:800;">硫酸銅藍色褪色</text>
+          </svg>
+          <div class="diagram-caption">圖 2：放電時電子走外電路（Zn → Cu），鹽橋離子走內電路平衡電荷</div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-orange);">
+          <div class="sub-head" style="color:var(--chalk-orange);">放電現象與電解質（鹽橋）功能</div>
+          <div style="font-size:0.75rem; line-height:1.58;">
+            • <b>電極外觀</b>：鋅棒逐漸<span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">溶解</span>；銅棒<span class="cloze" style="color:var(--chalk-orange); font-weight:bold;">泡水的部分</span>附上一層<b style="color:var(--chalk-red);">紅褐色 Cu</b> 而增厚。<br>
+            • <b>鹽橋任務</b>：平衡兩側溶液電荷（維持電中性）——口訣：<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">陽離子往正極</span>（Na⁺→右，Cl⁻→左）。
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🎯 展哥必背：外電路「電子」跑（負→正）；內電路「離子」跑（陽→正、陰→負）！
+        </div>
+      </div>
+
+      <!-- 欄位三：鹽橋選擇與影響（勒沙特列） -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>三、鹽橋選擇與影響</span>
+          <span style="font-size:0.72rem; opacity:0.85;">沉澱干擾 × 勒沙特列</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-pink);">
+          <div class="sub-head" style="color:var(--chalk-pink);">為何鹽橋最常選用 <span class="cloze" style="color:var(--chalk-yellow);">KNO₃(aq)</span>？</div>
+          <div style="font-size:0.76rem; line-height:1.6;">
+            電解質中的鹽類離子若選錯，可能流進燒杯與 <b style="color:var(--chalk-cyan);">Zn²⁺</b> 或 <b style="color:var(--chalk-orange);">Cu²⁺</b> 發生<span class="cloze" style="color:var(--chalk-red); font-weight:bold;">沉澱反應</span>，改變離子濃度進而影響電池電壓！
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 3：KNO3 鹽橋與沉澱對 ΔE 影響示意 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 144" role="img" aria-label="鹽橋選擇示意圖：標準鹽橋使用硝酸鉀水溶液；若含硫離子則會與鋅離子或銅離子沉澱，依勒沙特列原理使電動勢上升或下降">
+            <defs>
+              <marker id="arr-sb-grn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-green)" />
+              </marker>
+              <marker id="arr-sb-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-red)" />
+              </marker>
+            </defs>
+
+            <!-- 頂部迷你 KNO3 裝置 -->
+            <rect x="6" y="4" width="318" height="62" rx="6" fill="rgba(255,255,255,0.03)" stroke="var(--card-border)" stroke-width="1" />
+            <!-- 左杯 -->
+            <path d="M 38 24 L 38 58 L 96 58 L 96 24" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
+            <rect x="40" y="38" width="54" height="19" fill="rgba(103,232,249,0.16)" />
+            <rect x="52" y="18" width="6" height="32" fill="var(--chalk-cyan)" opacity="0.7" />
+            <text x="68" y="52" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9px;">Zn²⁺</text>
+
+            <!-- 右杯 -->
+            <path d="M 234 24 L 234 58 L 292 58 L 292 24" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
+            <rect x="236" y="38" width="54" height="19" fill="rgba(56,189,248,0.26)" />
+            <rect x="272" y="18" width="6" height="32" fill="var(--chalk-orange)" opacity="0.8" />
+            <text x="260" y="52" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:9px;">Cu²⁺</text>
+
+            <!-- 鹽橋 KNO3 -->
+            <path d="M 84 44 L 84 22 Q 84 15 92 15 L 238 15 Q 246 15 246 22 L 246 44" fill="none" stroke="var(--chalk-yellow)" stroke-width="8" opacity="0.22" />
+            <path d="M 80 44 L 80 22 Q 80 11 92 11 L 238 11 Q 250 11 250 22 L 250 44" fill="none" stroke="var(--text-sub)" stroke-width="1.1" />
+            <path d="M 88 44 L 88 22 Q 88 19 92 19 L 238 19 Q 242 19 242 22 L 242 44" fill="none" stroke="var(--text-sub)" stroke-width="1.1" />
+            <rect x="132" y="8" width="66" height="15" rx="3" fill="var(--diagram-bg)" stroke="var(--chalk-yellow)" stroke-width="1" />
+            <text x="165" y="19" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.3px;">KNO₃(aq)</text>
+            <text x="165" y="45" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:8.6px; font-weight:800;">✓ K⁺、NO₃⁻ 幾乎不沉澱</text>
+
+            <!-- 下方左右兩格：勒沙特列結果 -->
+            <rect x="6" y="72" width="154" height="66" rx="6" fill="rgba(134,239,172,0.1)" stroke="var(--chalk-green)" stroke-width="1.2" />
+            <text x="83" y="90" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.5px;">若 [Zn²⁺] ↓</text>
+            <text x="83" y="106" text-anchor="middle" class="svg-text-sub" style="font-size:8.6px;">產物減少 ⇒ 反應向右</text>
+            <text x="83" y="126" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:11.5px;">⇒ ΔE 上升 ↑</text>
+
+            <rect x="170" y="72" width="154" height="66" rx="6" fill="rgba(248,113,113,0.1)" stroke="var(--chalk-red)" stroke-width="1.2" />
+            <text x="247" y="90" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">若 [Cu²⁺] ↓</text>
+            <text x="247" y="106" text-anchor="middle" class="svg-text-sub" style="font-size:8.6px;">反應物減少 ⇒ 反應向左</text>
+            <text x="247" y="126" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-red); font-size:11.5px;">⇒ ΔE 下降 ↓</text>
+          </svg>
+          <div class="diagram-caption">圖 3：鹽橋首選 KNO₃(aq) 與離子濃度下降對 ΔE 的雙向效應</div>
+        </div>
+
+        <!-- 沉澱舉例與勒沙特列算式框 -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-red);">
+          <div style="font-weight:900; color:var(--chalk-red); margin-bottom:3px;">※ 若誤用含 S²⁻ 鹽類（沉澱舉例）：</div>
+          <div>• <span class="chem-nowrap" style="color:var(--chalk-yellow);">S²⁻</span> ＋ Zn²⁺ → <b style="color:var(--chalk-cyan);">ZnS(s)↓</b>（白沉澱，消耗 Zn²⁺）</div>
+          <div>• <span class="chem-nowrap" style="color:var(--chalk-yellow);">S²⁻</span> ＋ Cu²⁺ → <b style="color:var(--chalk-orange);">CuS(s)↓</b>（黑沉澱，消耗 Cu²⁺）</div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
+          <div style="font-weight:900; color:var(--chalk-yellow); margin-bottom:3px;">※ 當 Zn / Zn²⁺ // Cu²⁺ / Cu 電池中：</div>
+          <div style="text-align:center; font-weight:900; padding:3px 0; border-bottom:1px dashed var(--card-border); margin-bottom:4px;">
+            <span style="color:var(--chalk-cyan);">Zn</span> ＋ <span style="color:var(--chalk-orange);">Cu²⁺</span> ⇌ <span style="color:var(--chalk-orange);">Cu</span> ＋ <span style="color:var(--chalk-cyan);">Zn²⁺</span>
+          </div>
+          <div>• <b>[Zn²⁺] ↓</b>（產物減少）會使 <b style="color:var(--chalk-green);">ΔE <span class="cloze chalk-u">上升</span></b></div>
+          <div>• <b>[Cu²⁺] ↓</b>（反應物減少）會使 <b style="color:var(--chalk-red);">ΔE <span class="cloze chalk-u">下降</span></b></div>
+          <div style="font-size:0.68rem; color:var(--text-sub); margin-top:2px;">（依據：<b>勒沙特列原理</b>——向右推動力越大，ΔE 越高！）</div>
+        </div>
+
+        <div class="note-pill">
+          🔥 展哥秒殺：看到濃度變化問電壓，直接拿總反應式套「勒沙特列」！
+        </div>
+      </div>
+
+      <!-- 欄位四：半電池電位與惰性電極替換 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>四、半電池電位與電極替換</span>
+          <span style="font-size:0.72rem; opacity:0.85;">ΔE° 計算 × 換 Pt/C 棒</span>
+        </div>
+
+        <!-- 半電池垂直相加計算盒 -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
+          <div style="font-weight:900; color:var(--chalk-yellow); margin-bottom:4px;">電池 ＝ 半電池 ＋ 半電池</div>
+          <div class="eq-scroll">
+            <div class="half-add-grid">
+              <div></div>
+              <div style="color:var(--chalk-cyan); font-weight:800;">Zn → Zn²⁺ ＋ 2e⁻</div>
+              <div>E° ＝ <span class="cloze" style="color:var(--chalk-cyan); font-weight:800;">0.76</span> V</div>
+
+              <div style="color:var(--chalk-yellow); font-weight:900;">＋)</div>
+              <div style="color:var(--chalk-orange); font-weight:800;">Cu²⁺ ＋ 2e⁻ → Cu</div>
+              <div>E° ＝ <span class="cloze" style="color:var(--chalk-orange); font-weight:800;">0.34</span> V</div>
+
+              <div class="sum-line"></div>
+
+              <div></div>
+              <div style="font-weight:900;">Zn ＋ Cu²⁺ → Cu ＋ Zn²⁺</div>
+              <div>ΔE° ＝ <span class="cloze gold-val chalk-u">1.1</span> (V)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 電池表示法與展哥隨堂考題 -->
+        <div class="cell-notation">
+          <div>故 25℃，<b>Zn / Zn²⁺(1M) // Cu²⁺(1M) / Cu</b>，ΔE° ＝ <b>1.1 V</b></div>
+          <div style="margin-top:4px; padding-top:4px; border-top:1px dashed var(--card-border);">
+            <span class="board-tag-box" style="color:var(--chalk-pink); margin-right:4px;">請問</span>
+            25℃，<b>Zn / Zn²⁺(1M) // Cu²⁺(1M) / <span style="color:var(--chalk-purple);">Pt</span></b><br>
+            ⇒ ΔE° ＝ <span class="cloze gold-val chalk-u">1.1</span> V <span style="color:var(--chalk-green); font-weight:800;">（完全不變！）</span>
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 4：正極 Cu 棒換成 Pt / C 棒微觀示意圖 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 132" role="img" aria-label="正極替換示意圖：無論正極使用銅棒或惰性白金棒、石墨棒，金屬棒都只負責導電將電子傳給銅離子，使銅析出附著於表面，因此標準電池電位維持1.1伏特不變">
+            <defs>
+              <marker id="arr-pt-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
+              </marker>
+            </defs>
+
+            <!-- 左側：原本 Cu 棒 -->
+            <rect x="6" y="6" width="136" height="120" rx="6" fill="rgba(253,186,116,0.08)" stroke="var(--chalk-orange)" stroke-width="1.1" />
+            <text x="74" y="21" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:9.3px; font-weight:900;">原正極：Cu 棒</text>
+            <rect x="26" y="54" width="96" height="52" rx="3" fill="rgba(56,189,248,0.22)" stroke="var(--text-sub)" stroke-width="1" />
+            <rect x="66" y="28" width="16" height="68" fill="rgba(234,88,12,0.8)" stroke="var(--chalk-orange)" stroke-width="1.2" />
+            <!-- 電子與 Cu2+ -->
+            <line x1="74" y1="24" x2="74" y2="62" stroke="var(--chalk-yellow)" stroke-width="1.5" marker-end="url(#arr-pt-yel)" />
+            <text x="90" y="42" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9px;">2e⁻</text>
+            <text x="45" y="84" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.5px;">Cu²⁺</text>
+            <text x="74" y="119" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9px; font-weight:800;">ΔE° ＝ 1.1 V</text>
+
+            <!-- 中間替換箭頭 -->
+            <line x1="146" y1="66" x2="180" y2="66" stroke="var(--chalk-yellow)" stroke-width="2" marker-end="url(#arr-pt-yel)" />
+            <text x="163" y="57" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-purple); font-size:8.8px; font-weight:900;">換棒</text>
+
+            <!-- 右側：換成 Pt 或 C 棒 -->
+            <rect x="186" y="6" width="138" height="120" rx="6" fill="rgba(192,132,252,0.1)" stroke="var(--chalk-purple)" stroke-width="1.2" />
+            <text x="255" y="21" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-purple); font-size:9.3px; font-weight:900;">替換正極：Pt / C 棒</text>
+            <rect x="206" y="54" width="98" height="52" rx="3" fill="rgba(56,189,248,0.22)" stroke="var(--text-sub)" stroke-width="1" />
+            <!-- Pt / C 棒核心 -->
+            <rect x="247" y="28" width="16" height="68" fill="#64748b" stroke="var(--chalk-purple)" stroke-width="1.2" />
+            <!-- 外層析出紅褐色 Cu 鍍層 -->
+            <rect x="244" y="56" width="22" height="42" rx="2" fill="none" stroke="var(--chalk-orange)" stroke-width="2.4" stroke-dasharray="3,1.5" />
+            <line x1="255" y1="24" x2="255" y2="62" stroke="var(--chalk-yellow)" stroke-width="1.5" marker-end="url(#arr-pt-yel)" />
+            <text x="271" y="42" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9px;">2e⁻</text>
+            <text x="225" y="80" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">Cu²⁺</text>
+            <text x="285" y="88" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:8.2px; font-weight:900;">Cu 析出</text>
+            <text x="255" y="119" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:9px; font-weight:900;">ΔE° 仍 ＝ 1.1 V！</text>
+          </svg>
+          <div class="diagram-caption">圖 4：正極只負責導電把 e⁻ 交給 Cu²⁺，換 Pt／C 棒反應式不變</div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-purple);">
+          <div class="sub-head" style="color:var(--chalk-purple);">關鍵解析（大考超高頻觀念！）</div>
+          <div style="font-size:0.75rem; line-height:1.58;">
+            • <b>Cu 棒只負責導電</b>，將電子傳給溶液中 <b>Cu²⁺</b>，發生 <code>Cu²⁺ ＋ 2e⁻ → Cu</code>（析出）。<br>
+            • 因此若將一開始的 Cu 棒換成 <b style="color:var(--chalk-purple);">C 棒（石墨）或 Pt 棒</b>，<b>不影響 ΔE°</b>！<br>
+            • <span style="color:var(--chalk-yellow); font-weight:900;">（不影響電池<span class="cloze">電壓</span>，但會影響<span class="cloze">電流</span>！）</span>
+          </div>
+        </div>
+
+        <div class="note-pill">
+          ⚠️ 展哥提醒：正極可換惰性電極（電壓不變、電流會變），但「負極 Zn」不可亂換！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 延伸思維專區 -->
+    <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
+        <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
+          <span>🧠 【展氏新解】延伸思維：鹽橋四大鐵則、電極替換全對照、電池表示法與沉澱錯合進階判斷</span>
+        </div>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">鹽橋選材 · 正負極替換 · 表示法規範 · Ksp 進階</span>
+      </div>
+
+      <div class="ext-grid">
+
+        <!-- 區塊 A -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem;">
+            📌 A. 鹽橋（Salt Bridge）選材四大鐵則與斷路效應
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            為什麼實驗室最愛用 <b>KNO₃(aq)</b>、偶爾用 KCl(aq) 或 Na₂SO₄(aq)，卻幾乎不用 Na₂S 或 NaOH？
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>① 易溶強電解質</b>：提供大量自由離子降低內電阻。<br>
+            • <b>② 不與兩杯溶液反應</b>：若電池含 <b style="color:var(--chalk-red);">Ag⁺</b> 或 <b style="color:var(--chalk-red);">Pb²⁺</b>，禁用 KCl（會生 AgCl↓、PbCl₂↓），改用 <b>KNO₃</b> 最萬用！<br>
+            • <b>③ 陰陽離子遷移速率相近</b>：K⁺ 與 NO₃⁻（或 Cl⁻）跑得一樣快，避免產生液接電位。<br>
+            • <b>④ 若拔掉鹽橋或換成銅線？</b>拔掉鹽橋＝斷路，<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">電壓瞬間歸零</span>；換成導線無法平衡離子電荷，一樣不能持久放電！
+          </div>
+        </div>
+
+        <!-- 區塊 B -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-purple); font-size:0.88rem;">
+            📌 B. 電極替換與尺寸改變：電壓（ΔE）vs 電流（I）全對照
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            大考最愛把「電壓（強度性質）」與「電流／電量（廣度性質）」混在一起考，這張表一次秒分：
+          </p>
+          <table class="mini-table" style="margin-top:auto;">
+            <thead>
+              <tr>
+                <th>改變操作</th>
+                <th>電池電壓 ΔE°</th>
+                <th>電流 I ／ 說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>正極 Cu 換 Pt／C 棒</b></td>
+                <td style="color:var(--chalk-green); font-weight:800;">不變（1.1 V）</td>
+                <td><b>會改變</b>（導體電阻不同）</td>
+              </tr>
+              <tr>
+                <td><b>負極 Zn 換 Pt／C 棒</b></td>
+                <td style="color:var(--chalk-red); font-weight:800;">歸零（無法放電）</td>
+                <td>缺少活性還原劑 Zn</td>
+              </tr>
+              <tr>
+                <td><b>電極面積加大／加粗</b></td>
+                <td style="color:var(--chalk-green); font-weight:800;">不變</td>
+                <td><b>電流增大</b>、壽命變長</td>
+              </tr>
+              <tr>
+                <td><b>電池串聯兩組（如伏打堆）</b></td>
+                <td style="color:var(--chalk-yellow); font-weight:800;">變為 2 倍（2.2 V）</td>
+                <td>總電動勢相加</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 區塊 C -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-orange); font-size:0.88rem;">
+            📌 C. 國際標準「電池表示法」解讀密碼
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            看到題目寫 <code>Zn(s) | Zn²⁺(1M) || Cu²⁺(1M) | Cu(s)</code>，不用畫圖也能三秒抓出全部資訊：
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>口訣「左氧負、右還正」</b>：左邊一律寫<b>氧化半電池（陽極＝負極）</b>；右邊一律寫<b>還原半電池（陰極＝正極）</b>。<br>
+            • <b>單線 <code>|</code>（或 <code>/</code>）</b>：代表不同相的介面（固態電極與水溶液介面）。<br>
+            • <b>雙線 <code>||</code>（或 <code>//</code>）</b>：代表<b>鹽橋</b>（或多孔隔膜）。<br>
+            • <b>電位公式</b>：<code>ΔE° ＝ E°(陽極氧化) ＋ E°(陰極還原) ＝ E°(右還原) － E°(左還原)</code>！
+          </div>
+        </div>
+
+        <!-- 區塊 D -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-red); font-size:0.88rem;">
+            📌 D. 進階殺手題：加藥（Na₂S、NH₃、加水）怎麼判斷 ΔE？
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            針對 <code>Zn(s) ＋ Cu²⁺(aq) ⇌ Cu(s) ＋ Zn²⁺(aq)</code>，依據能斯特概念（與勒沙特列同方向）：
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>負極杯加 Na₂S 或 NaOH</b>：生成 ZnS↓ 或 Zn(OH)₂↓ ⇒ [Zn²⁺]↓ ⇒ 向右 ⇒ <b style="color:var(--chalk-green);">ΔE 上升</b>。<br>
+            • <b>正極杯加 Na₂S 或過量 NH₃(aq)</b>：生成 CuS↓ 或深藍色 [Cu(NH₃)₄]²⁺ ⇒ [Cu²⁺]↓ ⇒ 向左 ⇒ <b style="color:var(--chalk-red);">ΔE 下降</b>。<br>
+            • <b>兩杯「等比例」加水稀釋</b>：[Zn²⁺]/[Cu²⁺] 比值不變 ⇒ <b style="color:var(--chalk-yellow);">ΔE 幾乎不變</b>。<br>
+            • <b>隱藏魔王</b>：若兩杯同時加足量 S²⁻，因 <b style="color:var(--chalk-pink);">K<sub>sp</sub>(CuS) ≪ K<sub>sp</sub>(ZnS)</b>，Cu²⁺ 降幅遠大於 Zn²⁺，總體 ΔE 會<b style="color:var(--chalk-red);">大幅下降</b>！
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 展哥講解：原電池解題終極 SOP -->
+      <div style="background: var(--ext-inner-box); border: 1.5px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+        <div style="font-weight:900; color:var(--chalk-yellow); font-size:0.9rem;">
+          💡 展哥講解：原電池考題「零失誤三步 SOP」
+        </div>
+        <div class="reaction-box" style="padding:7px 8px; font-size:0.76rem; line-height:1.65;">
+          <b>1. 先分正負定流向</b>：活性大當<b>負極（陽極、失 e⁻ 氧化溶解）</b>，活性小當<b>正極（陰極、得 e⁻ 還原析出）</b>；電子外電路「負→正」，鹽橋離子內電路「陽→正、陰→負」。<br>
+          <b>2. 算電位找總反應</b>：把氧化半電位 ＋ 還原半電位直接相加得 ΔE°（<b>注意：半反應係數乘以倍數時，E° 絕對不可乘倍數！</b>）。<br>
+          <b>3. 變條件套勒沙特列</b>：問濃度／沉澱／錯合對電壓的影響，寫出總反應看哪一邊被消耗；問換電極則看「該金屬棒有沒有參與反應」——沒參與的正極可換 Pt／C，電壓不變、電流會變！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 頁尾版權 -->
+    <div class="footer">
+      <div>展氏新解 · 電化學與原電池：電池發展、鋅銅電池、鹽橋影響與半電池電位</div>
+      <div class="footer-copyright">© 展氏新解 版權所有</div>
+      <div style="font-size:0.78rem; opacity:0.85; margin-top:4px;">
+        👀 累計點閱：<span id="pageViews" style="color:var(--chalk-yellow); font-weight:bold;">1</span> 次
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 隨堂測驗 Modal -->
+  <div id="quizModal" class="quiz-modal">
+    <div class="quiz-card-container">
+      <div class="quiz-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="brand-tag">展氏新解</span>
+          <h2 style="font-size:1.15rem; font-weight:900;">原電池、鹽橋與半電池電位即時檢測</h2>
+        </div>
+        <button class="btn" style="background:#dc2626; color:#fff; border:none;" onclick="closeQuiz()">✕ 關閉返回講義</button>
+      </div>
+
+      <div class="quiz-stats-bar">
+        <span>已作答：<b id="answeredCount">0</b> / <span id="totalCount">5</span> 題</span>
+        <span>答對率：<b id="accuracyRate" style="color:var(--chalk-yellow);">0%</b></span>
+        <button class="btn" style="padding:2px 8px; font-size:0.75rem;" onclick="resetQuiz()">🔄 全部重置</button>
+      </div>
+
+      <div id="quizList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function initPageViews() {
+      const STORAGE_KEY = 'zhan_galvanic_daniell_cell_views_v1';
+      const el = document.getElementById('pageViews');
+      if (!el) return;
+      let count = 1;
+      try {
+        const prev = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        count = Number.isFinite(prev) && prev >= 1 ? prev + 1 : 1;
+        localStorage.setItem(STORAGE_KEY, String(count));
+      } catch (err) {
+        count = 1;
+      }
+      el.textContent = String(count);
+    })();
+
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        level: "基礎觀念：鋅銅電池放電現象",
+        question: "關於鋅銅（丹尼爾）電池（以 NaCl 水溶液作鹽橋）正在放電時的敘述，下列何者「錯誤」？",
+        options: [
+          "A. 電子由鋅棒經外電路流向銅棒，鋅棒為負極（陽極）",
+          "B. 鋅棒逐漸溶解變輕，溶液中 [Zn²⁺] 逐漸增加",
+          "C. 銅棒浸入溶液的部分附著一層紅褐色的銅而增厚，硫酸銅溶液藍色變淡",
+          "D. 鹽橋中的 Na⁺ 移向正極（銅半電池），Cl⁻ 移向負極（鋅半電池）",
+          "E. 電子可直接經由鹽橋中的 NaCl 水溶液由正極流回負極以形成完整迴路"
+        ],
+        answer: 4,
+        explanation: "【展氏新解解析】：<br>• 牢記展哥口訣：「<b>白日依山盡，鋅河入海流；欲窮千里目，更上層樓</b>」以及「<b>陽離子往正極</b>」。<br>• <b>電子只在外部金屬導線流動（負→正），絕不會進入水溶液或鹽橋</b>！鹽橋內部是靠陰、陽離子遷移來導電並平衡電荷。故錯誤選項為 E。"
+      },
+      {
+        id: 2,
+        level: "電極替換陷阱：正極換 Pt / C 棒",
+        question: "已知 25℃ 下標準鋅銅電池 Zn(s) | Zn²⁺(1M) || Cu²⁺(1M) | Cu(s) 的標準電位 ΔE° ＝ 1.10 V。若其他條件完全不變，僅將原本的「Cu 棒」更換成「Pt 棒（或石墨棒）」，下列敘述何者正確？",
+        options: [
+          "A. 因為 Pt 活性比 Cu 更小，所以電池標準電壓 ΔE° 會大於 1.10 V",
+          "B. 因為沒有 Cu 棒參與反應，電池將無法放電，ΔE° 變為 0 V",
+          "C. 電池標準電壓 ΔE° 維持 1.10 V 不變，且放電時最大輸出電流亦完全不受影響",
+          "D. 電池標準電壓 ΔE° 維持 1.10 V 不變，但因為電極導電性或接觸電阻改變，可能會影響輸出電流",
+          "E. 放電時在 Pt 棒表面會改為產生氫氣氣泡，不再有紅褐色銅析出"
+        ],
+        answer: 3,
+        explanation: "【展氏新解解析】：<br>• 在鋅銅電池中，正極半反應為 <code>Cu²⁺ ＋ 2e⁻ → Cu</code>，原本的 <b>Cu 棒只負責導電</b>，將電子傳給溶液中的 Cu²⁺。<br>• 因此換成惰性的 Pt 棒或 C 棒時，發生的半反應完全一樣，銅照樣析出附著在 Pt 棒表面，故 <b>ΔE° 維持 1.10 V 不變</b>，但因電極材質電阻差異會<b>影響電流</b>。故選 D。"
+      },
+      {
+        id: 3,
+        level: "勒沙特列應用：離子濃度與沉澱對 ΔE 影響",
+        question: "在 25℃ 的鋅銅電池 Zn(s) | Zn²⁺(1M) || Cu²⁺(1M) | Cu(s) 中，總反應為 Zn(s) ＋ Cu²⁺(aq) ⇌ Cu(s) ＋ Zn²⁺(aq)。下列哪一項操作會使電池的電動勢（ΔE）「上升」？",
+        options: [
+          "A. 在正極（銅半電池）中加入少量 Na₂S 固體，產生黑色 CuS 沉澱",
+          "B. 在正極（銅半電池）中加入大量蒸餾水稀釋，使 [Cu²⁺] 下降",
+          "C. 在負極（鋅半電池）中加入少量 Na₂S 固體，產生白色 ZnS 沉澱",
+          "D. 在負極（鋅半電池）中加入固體 ZnSO₄，使 [Zn²⁺] 升高",
+          "E. 將連結兩燒杯的 KNO₃ 鹽橋拔除"
+        ],
+        answer: 2,
+        explanation: "【展氏新解解析】：<br>• 依據勒沙特列原理，凡使 <code>Zn ＋ Cu²⁺ ⇌ Cu ＋ Zn²⁺</code> <b>向右移動</b>的操作都會讓 ΔE 上升：<br>• 選項 C 在鋅半電池加入 S²⁻ 會發生 <code>S²⁻ ＋ Zn²⁺ → ZnS(s)↓</code>，導致產物 <b>[Zn²⁺] 下降</b>，反應向右推進 ⇒ <b>ΔE 上升</b>！<br>• 選項 A、B 皆使 [Cu²⁺]↓（ΔE 下降）；選項 D 使 [Zn²⁺]↑（ΔE 下降）；選項 E 拔除鹽橋則斷路歸零。故選 C。"
+      },
+      {
+        id: 4,
+        level: "鹽橋選材：沉澱干擾辨析",
+        question: "在設計電化學電池時，鹽橋內常充填飽和 KNO₃ 水溶液而非任意鹽類。若現在欲組裝一個「銅銀電池」Cu(s) | Cu²⁺(1M) || Ag⁺(1M) | Ag(s)，下列何者「最不適合」作為此電池的鹽橋電解質？",
+        options: [
+          "A. KNO₃(aq)",
+          "B. NaNO₃(aq)",
+          "C. NH₄NO₃(aq)",
+          "D. KCl(aq)",
+          "E. 上述四者皆完全適合，毫無差異"
+        ],
+        answer: 3,
+        explanation: "【展氏新解解析】：<br>• 鹽橋中的電解質離子<b>不可與兩側半電池溶液產生沉澱或氧化還原反應</b>。<br>• 若使用 <b>KCl(aq)</b>，鹽橋中的 Cl⁻ 會與正極杯中的 Ag⁺ 反應生成白色沉澱 <code>Ag⁺ ＋ Cl⁻ → AgCl(s)↓</code>，不但消耗 Ag⁺ 使電壓下降，還可能堵塞鹽橋管口！因此含 Ag⁺ 的電池必須使用硝酸鹽（如 KNO₃）。故選 D。"
+      },
+      {
+        id: 5,
+        level: "綜合觀念：電池發展與半電池電位",
+        question: "綜合「電池的發展」與「原電池結構」觀念，下列敘述何者「正確」？",
+        options: [
+          "A. 賈法尼以單一種金屬（純銅）接觸青蛙腿即成功構成電池，證明生物體內自帶金屬電位差",
+          "B. 伏打堆電池將多組「Zn 板／NaCl(aq) 濕抹布／Ag 板」串聯堆疊，可將各組單電池的電壓相加提升",
+          "C. 若將鋅銅電池的負極 Zn 棒換成石墨（C）棒，標準電壓 ΔE° 依然維持 1.10 V",
+          "D. 寫作 2Zn ＋ 2Cu²⁺ → 2Cu ＋ 2Zn²⁺ 時，係數變為兩倍，故標準電池電位 ΔE° 也會加倍為 2.20 V",
+          "E. 鋅銅電池中，浸在鋅半電池裡的 Zn²⁺ 溶液與浸在銅半電池裡的 Cu²⁺ 溶液皆必須是固態才能導電"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• <b>A 錯</b>：賈法尼電池需要「兩種不同金屬（如 Ag、Cu）」加上青蛙體液（電解質）才形成原電池。<br>• <b>B 正確</b>：伏打堆是將多個單電池串聯，使總電壓疊加，得以點亮負載或提供穩定直流電。<br>• <b>C 錯</b>：負極 Zn 棒本身就是參與氧化反應的還原劑，換成惰性石墨棒將無法發生 Zn → Zn²⁺ ＋ 2e⁻。<br>• <b>D 錯</b>：電池電位 ΔE° 為<b>強度性質</b>，反應式係數乘以倍數時，ΔE° 仍為 1.10 V 不變。<br>• <b>E 錯</b>：電解質須為水溶液（游離離子）才能導電。故選 B。"
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizList');
+      container.innerHTML = '';
+      document.getElementById('totalCount').innerText = QUESTION_BANK.length;
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'question-block';
+
+        let optsHtml = q.options.map((opt, optIdx) => `
+          <button class="opt-btn" id="btn_${q.id}_${optIdx}" onclick="selectAnswer(${q.id}, ${optIdx}, ${q.answer})">
+            ${opt}
+          </button>
+        `).join('');
+
+        qCard.innerHTML = `
+          <div>
+            <span class="q-badge">${q.level}</span>
+            <div style="font-weight: 800; font-size: 0.92rem; line-height: 1.5; margin-top: 4px;">第 ${idx + 1} 題：${q.question}</div>
+          </div>
+          <div class="option-list">${optsHtml}</div>
+          <div class="expl-box" id="expl_${q.id}">${q.explanation}</div>
+        `;
+        container.appendChild(qCard);
+      });
+      updateStats();
+    }
+
+    function selectAnswer(qid, selectedIdx, correctIdx) {
+      if (userAnswers[qid] !== undefined) return;
+      userAnswers[qid] = selectedIdx;
+      const q = QUESTION_BANK.find(item => item.id === qid);
+
+      q.options.forEach((_, optIdx) => {
+        const btn = document.getElementById(`btn_${qid}_${optIdx}`);
+        btn.disabled = true;
+        if (optIdx === correctIdx) {
+          btn.classList.add('correct');
+          btn.innerHTML += ' ✓ (正確)';
+        }
+      });
+
+      if (selectedIdx !== correctIdx) {
+        const wrongBtn = document.getElementById(`btn_${qid}_${selectedIdx}`);
+        wrongBtn.classList.add('wrong');
+        wrongBtn.innerHTML += ' ✕ (您的選擇)';
+      }
+
+      document.getElementById(`expl_${qid}`).classList.add('show');
+      updateStats();
+    }
+
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      document.getElementById('answeredCount').innerText = answeredCount;
+
+      let correctCount = 0;
+      answeredKeys.forEach(qid => {
+        const q = QUESTION_BANK.find(item => item.id == qid);
+        if (userAnswers[qid] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      document.getElementById('accuracyRate').innerText = accuracy + '%';
+    }
+
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(key => delete userAnswers[key]);
+      renderQuiz();
+    }
+
+    function openQuiz() {
+      document.getElementById('quizModal').classList.add('active');
+      renderQuiz();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('active');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('theme-paper');
+    }
+
+    function toggleCloze() {
+      document.body.classList.toggle('cloze-mode');
+      document.querySelectorAll('.cloze').forEach(el => el.classList.remove('revealed'));
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!document.body.classList.contains('cloze-mode')) return;
+      const clozeTarget = e.target.closest('.cloze');
+      if (clozeTarget) {
+        e.stopPropagation();
+        clozeTarget.classList.toggle('revealed');
+      }
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
