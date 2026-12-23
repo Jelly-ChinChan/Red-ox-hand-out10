@@ -565,63 +565,93 @@
 
         <!-- 內嵌 SVG 1：賈法尼青蛙腿 × 伏打堆電池 -->
         <div class="diagram-slot">
-          <svg viewBox="0 0 330 182" role="img" aria-label="電池發展示意圖：上方為賈法尼電池（銀與銅金屬夾住含體液電解質的青蛙），下方為伏打堆電池（鋅板與銀板間夾食鹽水濕抹布串聯點亮燈泡）">
+          <svg viewBox="0 0 330 198" role="img" aria-label="電池發展示意圖：上方為賈法尼電池（銀與銅金屬夾住含體液電解質的青蛙後腿使其抽動），下方為伏打堆電池（鋅板與銀板間夾食鹽水濕抹布，各極板以黃色導線串聯點亮燈泡）">
             <!-- 上半部：賈法尼電池 -->
-            <rect x="6" y="4" width="318" height="72" rx="6" fill="rgba(134,239,172,0.06)" stroke="var(--chalk-green)" stroke-width="1.1" />
-            <text x="14" y="20" class="svg-text-sub" style="fill:var(--chalk-green); font-size:9.5px; font-weight:900;">① 賈法尼電池</text>
+            <rect x="6" y="4" width="318" height="84" rx="6" fill="rgba(134,239,172,0.06)" stroke="var(--chalk-green)" stroke-width="1.1" />
+            <text x="14" y="18" class="svg-text-sub" style="fill:var(--chalk-green); font-size:9.5px; font-weight:900;">① 賈法尼電池</text>
 
-            <!-- 簡筆青蛙輪廓 -->
-            <ellipse cx="76" cy="48" rx="30" ry="14" fill="rgba(134,239,172,0.18)" stroke="var(--chalk-green)" stroke-width="1.4" />
-            <circle cx="52" cy="39" r="5" fill="var(--diagram-bg)" stroke="var(--chalk-green)" stroke-width="1.3" />
-            <circle cx="51" cy="38" r="1.6" fill="var(--chalk-yellow)" />
-            <path d="M 98 44 Q 118 38 124 48 Q 116 56 100 54" fill="none" stroke="var(--chalk-green)" stroke-width="1.5" />
-            <path d="M 102 52 Q 116 64 128 58" fill="none" stroke="var(--chalk-green)" stroke-width="1.5" />
+            <!-- 擬真青蛙造型 -->
+            <circle cx="51" cy="36" r="4.5" fill="var(--diagram-bg)" stroke="var(--chalk-green)" stroke-width="1.2" />
+            <circle cx="50" cy="35.5" r="1.7" fill="var(--chalk-yellow)" />
 
-            <!-- Ag 與 Cu 金屬夾 -->
-            <line x1="122" y1="45" x2="178" y2="26" stroke="var(--chalk-cyan)" stroke-width="2" />
-            <line x1="122" y1="53" x2="178" y2="57" stroke="var(--chalk-orange)" stroke-width="2" />
-            <line x1="178" y1="26" x2="178" y2="57" stroke="var(--chalk-yellow)" stroke-width="1.4" stroke-dasharray="3,2" />
-            <text x="158" y="23" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.5px;">Ag</text>
-            <text x="158" y="70" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">Cu</text>
+            <!-- 青蛙軀幹與頭吻 -->
+            <path d="M 30 53 C 28 45 36 39 48 39 C 60 35 78 37 92 48 C 96 52 96 59 90 64 C 77 69 52 70 36 62 C 31 59 30 56 30 53 Z" fill="rgba(134,239,172,0.22)" stroke="var(--chalk-green)" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M 38 61 Q 61 67 84 62" fill="none" stroke="var(--chalk-green)" stroke-width="1" opacity="0.6" />
+            <circle cx="67" cy="44" r="1.8" fill="var(--chalk-green)" opacity="0.55" />
+            <circle cx="76" cy="48" r="2.2" fill="var(--chalk-green)" opacity="0.45" />
+            <circle cx="62" cy="50" r="1.4" fill="var(--chalk-green)" opacity="0.45" />
 
-            <text x="200" y="40" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.5px; font-weight:800;">體液（電解質）</text>
-            <text x="200" y="55" class="svg-text-sub" style="font-size:8.6px;">兩活性不同金屬＋電解質</text>
-            <text x="200" y="67" class="svg-text-sub" style="font-size:8.6px;">⇒ 形成迴路產生電流</text>
+            <!-- 前方凸出大蛙眼＋微笑嘴角＋鼻孔 -->
+            <circle cx="43" cy="38" r="5.5" fill="var(--diagram-bg)" stroke="var(--chalk-green)" stroke-width="1.4" />
+            <circle cx="41.8" cy="37.5" r="2.2" fill="var(--chalk-yellow)" />
+            <circle cx="41" cy="36.8" r="0.8" fill="#0f172a" />
+            <circle cx="34" cy="48" r="0.9" fill="var(--chalk-green)" />
+            <path d="M 31 55 Q 40 59 49 55" fill="none" stroke="var(--chalk-green)" stroke-width="1.1" stroke-linecap="round" />
+
+            <!-- 前腿與小趾 -->
+            <path d="M 52 63 L 48 72 L 42 75 M 48 72 L 47 77 M 48 72 L 53 76" fill="none" stroke="var(--chalk-green)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- 青蛙後腿與蹼足 -->
+            <path d="M 88 52 C 98 46 110 47 116 53 C 119 56 115 62 108 62 C 100 62 93 61 88 59" fill="rgba(134,239,172,0.28)" stroke="var(--chalk-green)" stroke-width="1.45" stroke-linejoin="round" />
+            <path d="M 113 55 L 125 63 L 135 60 M 125 63 L 136 67 M 125 63 L 132 72" fill="none" stroke="var(--chalk-green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 135 60 Q 133 64 136 67 Q 132 69 132 72" fill="none" stroke="var(--chalk-green)" stroke-width="0.9" opacity="0.7" />
+            <path d="M 139 58 Q 143 64 139 71" fill="none" stroke="var(--chalk-yellow)" stroke-width="1" stroke-dasharray="2,1.5" opacity="0.85" />
+
+            <!-- Ag 與 Cu 金屬探針 -->
+            <line x1="112" y1="50" x2="178" y2="31" stroke="var(--chalk-cyan)" stroke-width="2" stroke-linecap="round" />
+            <line x1="123" y1="62" x2="178" y2="62" stroke="var(--chalk-orange)" stroke-width="2" stroke-linecap="round" />
+            <line x1="178" y1="31" x2="178" y2="62" stroke="var(--chalk-yellow)" stroke-width="1.6" stroke-dasharray="3,2" />
+            <circle cx="178" cy="31" r="2" fill="var(--chalk-yellow)" />
+            <circle cx="178" cy="62" r="2" fill="var(--chalk-yellow)" />
+            <text x="152" y="29" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.5px;">Ag</text>
+            <text x="155" y="76" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">Cu</text>
+
+            <text x="193" y="42" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.5px; font-weight:800;">體液（電解質）</text>
+            <text x="193" y="57" class="svg-text-sub" style="font-size:8.5px;">兩活性不同金屬＋電解質</text>
+            <text x="193" y="70" class="svg-text-sub" style="font-size:8.5px;">⇒ 形成迴路使蛙腿抽動</text>
 
             <!-- 下半部：伏打堆電池 -->
-            <rect x="6" y="82" width="318" height="96" rx="6" fill="rgba(103,232,249,0.06)" stroke="var(--chalk-cyan)" stroke-width="1.1" />
-            <text x="14" y="98" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:9.5px; font-weight:900;">② 伏打(堆)電池（串聯增壓）</text>
+            <rect x="6" y="94" width="318" height="100" rx="6" fill="rgba(103,232,249,0.06)" stroke="var(--chalk-cyan)" stroke-width="1.1" />
+            <text x="14" y="109" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:9.5px; font-weight:900;">② 伏打(堆)電池（串聯增壓）</text>
 
-            <!-- 左側燈泡與導線 -->
-            <polyline points="112,107 52,107 52,126" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.4" />
-            <polyline points="112,167 52,167 52,148" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.4" />
-            <circle cx="52" cy="137" r="11" fill="rgba(253,224,71,0.22)" stroke="var(--chalk-yellow)" stroke-width="1.5" />
-            <path d="M 47 137 Q 52 130 57 137" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <!-- 燈泡光芒 -->
-            <line x1="35" y1="137" x2="28" y2="137" stroke="var(--chalk-yellow)" stroke-width="1.2" />
-            <line x1="39" y1="125" x2="34" y2="120" stroke="var(--chalk-yellow)" stroke-width="1.2" />
-            <line x1="39" y1="149" x2="34" y2="154" stroke="var(--chalk-yellow)" stroke-width="1.2" />
+            <!-- 左側燈泡與黃色導線 -->
+            <polyline points="114,120 50,120 50,138" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.7" stroke-linejoin="round" />
+            <polyline points="114,172 50,172 50,160" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.7" stroke-linejoin="round" />
+            <!-- 第一組 Ag 板與第二組 Zn 板間之黃色串聯導線 -->
+            <polyline points="114,138 97,138 97,154 114,154" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.7" stroke-linejoin="round" />
+
+            <!-- 燈泡與光芒 -->
+            <circle cx="50" cy="149" r="11" fill="rgba(253,224,71,0.22)" stroke="var(--chalk-yellow)" stroke-width="1.5" />
+            <path d="M 45 149 Q 50 142 55 149" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.3" />
+            <line x1="33" y1="149" x2="26" y2="149" stroke="var(--chalk-yellow)" stroke-width="1.2" />
+            <line x1="37" y1="137" x2="32" y2="132" stroke="var(--chalk-yellow)" stroke-width="1.2" />
+            <line x1="37" y1="161" x2="32" y2="166" stroke="var(--chalk-yellow)" stroke-width="1.2" />
 
             <!-- 堆疊板：Zn / 濕抹布 / Ag 重複兩組 -->
-            <rect x="112" y="103" width="56" height="8" rx="1.5" fill="rgba(103,232,249,0.55)" stroke="var(--chalk-cyan)" stroke-width="1" />
-            <rect x="116" y="113" width="48" height="6" rx="1" fill="rgba(253,224,71,0.35)" stroke="var(--chalk-yellow)" stroke-width="0.9" stroke-dasharray="2,1" />
-            <rect x="112" y="121" width="56" height="8" rx="1.5" fill="rgba(253,186,116,0.55)" stroke="var(--chalk-orange)" stroke-width="1" />
+            <rect x="114" y="116" width="56" height="8" rx="1.5" fill="rgba(103,232,249,0.55)" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <rect x="118" y="126" width="48" height="6" rx="1" fill="rgba(253,224,71,0.35)" stroke="var(--chalk-yellow)" stroke-width="0.9" stroke-dasharray="2,1" />
+            <rect x="114" y="134" width="56" height="8" rx="1.5" fill="rgba(253,186,116,0.55)" stroke="var(--chalk-orange)" stroke-width="1" />
 
-            <rect x="112" y="135" width="56" height="8" rx="1.5" fill="rgba(103,232,249,0.55)" stroke="var(--chalk-cyan)" stroke-width="1" />
-            <rect x="116" y="145" width="48" height="6" rx="1" fill="rgba(253,224,71,0.35)" stroke="var(--chalk-yellow)" stroke-width="0.9" stroke-dasharray="2,1" />
-            <rect x="112" y="153" width="56" height="8" rx="1.5" fill="rgba(253,186,116,0.55)" stroke="var(--chalk-orange)" stroke-width="1" />
-            <line x1="112" y1="167" x2="168" y2="167" stroke="var(--chalk-orange)" stroke-width="2" />
+            <rect x="114" y="150" width="56" height="8" rx="1.5" fill="rgba(103,232,249,0.55)" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <rect x="118" y="160" width="48" height="6" rx="1" fill="rgba(253,224,71,0.35)" stroke="var(--chalk-yellow)" stroke-width="0.9" stroke-dasharray="2,1" />
+            <rect x="114" y="168" width="56" height="8" rx="1.5" fill="rgba(253,186,116,0.55)" stroke="var(--chalk-orange)" stroke-width="1" />
+
+            <!-- 導線接點圓點 -->
+            <circle cx="114" cy="120" r="2.1" fill="var(--chalk-yellow)" />
+            <circle cx="114" cy="138" r="2.1" fill="var(--chalk-yellow)" />
+            <circle cx="114" cy="154" r="2.1" fill="var(--chalk-yellow)" />
+            <circle cx="114" cy="172" r="2.1" fill="var(--chalk-yellow)" />
 
             <!-- 右側標示 -->
-            <line x1="170" y1="107" x2="192" y2="107" stroke="var(--chalk-cyan)" stroke-width="1" />
-            <text x="196" y="111" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10px;">Zn 板（負極）</text>
+            <line x1="172" y1="120" x2="194" y2="120" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <text x="198" y="123" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10px;">Zn 板（負極）</text>
 
-            <line x1="166" y1="116" x2="192" y2="128" stroke="var(--chalk-yellow)" stroke-width="1" />
-            <text x="196" y="131" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9px; font-weight:800;">NaCl(aq) 濕抹布</text>
-            <text x="196" y="143" class="svg-text-sub" style="font-size:8.4px;">（浸潤電解質導電）</text>
+            <line x1="168" y1="129" x2="194" y2="141" stroke="var(--chalk-yellow)" stroke-width="1" />
+            <text x="198" y="144" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9px; font-weight:800;">NaCl(aq) 濕抹布</text>
+            <text x="198" y="156" class="svg-text-sub" style="font-size:8.4px;">（浸潤電解質導電）</text>
 
-            <line x1="170" y1="157" x2="192" y2="161" stroke="var(--chalk-orange)" stroke-width="1" />
-            <text x="196" y="164" class="svg-chem" style="fill:var(--chalk-orange); font-size:10px;">Ag 板（正極）</text>
+            <line x1="172" y1="172" x2="194" y2="172" stroke="var(--chalk-orange)" stroke-width="1" />
+            <text x="198" y="175" class="svg-chem" style="fill:var(--chalk-orange); font-size:10px;">Ag 板（正極）</text>
           </svg>
           <div class="diagram-caption">圖 1：賈法尼青蛙腿（上）到伏打堆串聯點燈（下）之演進</div>
         </div>
@@ -660,14 +690,14 @@
             <span class="chem-nowrap" style="color:var(--chalk-orange); font-weight:900;">正極(陰極)：2e⁻ ＋ Cu²⁺ → Cu</span>
           </div>
           <div class="poem-row">
-            <span class="poem-verse">📜「欲窮千里目，<span class="cloze">更上層樓</span>」</span>
+            <span class="poem-verse">📜「欲窮千里目，<span class="cloze">更上一層樓</span>」</span>
             <span style="font-size:0.69rem; color:var(--text-sub);">紅褐色 Cu 附著增厚</span>
           </div>
         </div>
 
-        <!-- 內嵌 SVG 2：完整鋅銅電池放電與鹽橋遷移裝置圖 -->
+        <!-- 內嵌 SVG 2：完整鋅銅電池放電與鹽橋遷移裝置圖（含電極溶解與析出箭頭） -->
         <div class="diagram-slot">
-          <svg viewBox="0 0 330 198" role="img" aria-label="鋅銅電池放電裝置圖：電子由負極鋅棒經伏特計流向正極銅棒，鋅離子增加、銅離子減少且硫酸銅褪色，鹽橋中氯離子移向負極、鈉離子移向正極">
+          <svg viewBox="0 0 330 198" role="img" aria-label="鋅銅電池放電裝置圖：電子由負極鋅棒經伏特計流向正極銅棒，凹凸不平的鋅電極表面釋出鋅離子進入水中，水中的銅離子移向裹上一層銅的銅電極表面析出，鹽橋中氯離子移向負極、鈉離子移向正極">
             <defs>
               <marker id="arr-e-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
@@ -695,19 +725,23 @@
             <!-- 左燒杯：Zn / Zn2+ -->
             <path d="M 28 74 L 28 148 Q 28 154 34 154 L 122 154 Q 128 154 128 148 L 128 74" fill="none" stroke="var(--text-sub)" stroke-width="1.6" />
             <rect x="30" y="96" width="96" height="56" rx="2" fill="rgba(103,232,249,0.16)" />
-            <!-- Zn 棒（溶解鋸齒示意） -->
+            <!-- Zn 棒（凹凸不平溶解示意） -->
             <path d="M 50 56 L 62 56 L 62 100 L 59 106 L 61 114 L 58 122 L 60 132 L 50 132 L 52 120 L 49 110 L 50 100 Z" fill="rgba(148,163,184,0.8)" stroke="var(--chalk-cyan)" stroke-width="1.3" />
             <text x="41" y="68" text-anchor="end" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.5px;">Zn</text>
-            <text x="72" y="138" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10px;">Zn²⁺</text>
+            <!-- 箭頭：由凹凸不平的 Zn 電極表面指向水中 Zn2+ -->
+            <path d="M 62 117 Q 74 119 83 132" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.6" marker-end="url(#arr-ion-cyn)" />
+            <text x="85" y="144" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10px;">Zn²⁺</text>
 
             <!-- 右燒杯：Cu / Cu2+ -->
             <path d="M 202 74 L 202 148 Q 202 154 208 154 L 296 154 Q 302 154 302 148 L 302 74" fill="none" stroke="var(--text-sub)" stroke-width="1.6" />
             <rect x="204" y="96" width="96" height="56" rx="2" fill="rgba(56,189,248,0.28)" />
-            <!-- Cu 棒（泡水處附紅褐色增厚） -->
+            <!-- Cu 棒（泡水處裹上一層紅褐色 Cu） -->
             <rect x="268" y="56" width="12" height="76" fill="rgba(234,88,12,0.75)" stroke="var(--chalk-orange)" stroke-width="1.3" />
             <rect x="265" y="96" width="18" height="37" rx="2" fill="rgba(194,65,12,0.55)" stroke="var(--chalk-red)" stroke-width="1.2" stroke-dasharray="2,1" />
             <text x="288" y="68" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">Cu</text>
-            <text x="234" y="138" class="svg-chem" style="fill:var(--chalk-orange); font-size:10px;">Cu²⁺</text>
+            <!-- 箭頭：由水中 Cu2+ 指向裹上一層 Cu 的電極表面 -->
+            <text x="214" y="144" class="svg-chem" style="fill:var(--chalk-orange); font-size:10px;">Cu²⁺</text>
+            <path d="M 240 134 Q 250 121 261 119" fill="none" stroke="var(--chalk-orange)" stroke-width="1.6" marker-end="url(#arr-ion-org)" />
 
             <!-- U 形鹽橋（NaCl） -->
             <path d="M 104 114 L 104 62 Q 104 52 114 52 L 216 52 Q 226 52 226 62 L 226 114" fill="none" stroke="var(--chalk-green)" stroke-width="12" stroke-linecap="butt" opacity="0.22" />
@@ -741,7 +775,7 @@
         </div>
 
         <div class="note-pill">
-          🎯 展哥必背：外電路「電子」跑（負→正）；內電路「離子」跑（陽→正、陰→負）！
+          🎯 展哥必背：電池內部鹽橋的離子移動方向，是正電往正極移動、負電往負極移動，會稍微違反直覺。
         </div>
       </div>
 
@@ -762,15 +796,6 @@
         <!-- 內嵌 SVG 3：KNO3 鹽橋與沉澱對 ΔE 影響示意 -->
         <div class="diagram-slot">
           <svg viewBox="0 0 330 144" role="img" aria-label="鹽橋選擇示意圖：標準鹽橋使用硝酸鉀水溶液；若含硫離子則會與鋅離子或銅離子沉澱，依勒沙特列原理使電動勢上升或下降">
-            <defs>
-              <marker id="arr-sb-grn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-green)" />
-              </marker>
-              <marker id="arr-sb-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-red)" />
-              </marker>
-            </defs>
-
             <!-- 頂部迷你 KNO3 裝置 -->
             <rect x="6" y="4" width="318" height="62" rx="6" fill="rgba(255,255,255,0.03)" stroke="var(--card-border)" stroke-width="1" />
             <!-- 左杯 -->
@@ -868,42 +893,41 @@
           </div>
         </div>
 
-        <!-- 內嵌 SVG 4：正極 Cu 棒換成 Pt / C 棒微觀示意圖 -->
+        <!-- 內嵌 SVG 4：原正極 Cu 棒與替換正極 Pt / C 棒雙側皆裹一層析出 Cu -->
         <div class="diagram-slot">
-          <svg viewBox="0 0 330 132" role="img" aria-label="正極替換示意圖：無論正極使用銅棒或惰性白金棒、石墨棒，金屬棒都只負責導電將電子傳給銅離子，使銅析出附著於表面，因此標準電池電位維持1.1伏特不變">
+          <svg viewBox="0 0 330 132" role="img" aria-label="正極替換示意圖：無論正極使用原銅棒或惰性白金棒、石墨棒，電極表面都會裹上一層析出的銅，金屬棒只負責導電將電子傳給銅離子，因此標準電池電位維持1.1伏特不變">
             <defs>
               <marker id="arr-pt-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
               </marker>
             </defs>
 
-            <!-- 左側：原本 Cu 棒 -->
-            <rect x="6" y="6" width="136" height="120" rx="6" fill="rgba(253,186,116,0.08)" stroke="var(--chalk-orange)" stroke-width="1.1" />
-            <text x="74" y="21" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:9.3px; font-weight:900;">原正極：Cu 棒</text>
-            <rect x="26" y="54" width="96" height="52" rx="3" fill="rgba(56,189,248,0.22)" stroke="var(--text-sub)" stroke-width="1" />
-            <rect x="66" y="28" width="16" height="68" fill="rgba(234,88,12,0.8)" stroke="var(--chalk-orange)" stroke-width="1.2" />
-            <!-- 電子與 Cu2+ -->
-            <line x1="74" y1="24" x2="74" y2="62" stroke="var(--chalk-yellow)" stroke-width="1.5" marker-end="url(#arr-pt-yel)" />
-            <text x="90" y="42" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9px;">2e⁻</text>
-            <text x="45" y="84" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.5px;">Cu²⁺</text>
-            <text x="74" y="119" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9px; font-weight:800;">ΔE° ＝ 1.1 V</text>
+            <!-- 左側：原本 Cu 棒（表面亦裹一層析出 Cu） -->
+            <rect x="6" y="6" width="138" height="120" rx="6" fill="rgba(253,186,116,0.08)" stroke="var(--chalk-orange)" stroke-width="1.1" />
+            <text x="75" y="21" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:9.3px; font-weight:900;">原正極：Cu 棒</text>
+            <rect x="18" y="54" width="114" height="52" rx="3" fill="rgba(56,189,248,0.22)" stroke="var(--text-sub)" stroke-width="1" />
+            <rect x="67" y="28" width="16" height="68" fill="rgba(234,88,12,0.8)" stroke="var(--chalk-orange)" stroke-width="1.2" />
+            <rect x="64" y="56" width="22" height="42" rx="2" fill="rgba(253,186,116,0.16)" stroke="var(--chalk-orange)" stroke-width="2.4" stroke-dasharray="3,1.5" />
+            <line x1="75" y1="24" x2="75" y2="62" stroke="var(--chalk-yellow)" stroke-width="1.5" marker-end="url(#arr-pt-yel)" />
+            <text x="91" y="42" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9px;">2e⁻</text>
+            <text x="41" y="83" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">Cu²⁺</text>
+            <text x="109" y="86" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:8.2px; font-weight:900;">Cu 析出</text>
+            <text x="75" y="119" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9px; font-weight:800;">ΔE° ＝ 1.1 V</text>
 
             <!-- 中間替換箭頭 -->
-            <line x1="146" y1="66" x2="180" y2="66" stroke="var(--chalk-yellow)" stroke-width="2" marker-end="url(#arr-pt-yel)" />
-            <text x="163" y="57" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-purple); font-size:8.8px; font-weight:900;">換棒</text>
+            <line x1="147" y1="66" x2="181" y2="66" stroke="var(--chalk-yellow)" stroke-width="2" marker-end="url(#arr-pt-yel)" />
+            <text x="164" y="57" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-purple); font-size:8.8px; font-weight:900;">換棒</text>
 
             <!-- 右側：換成 Pt 或 C 棒 -->
             <rect x="186" y="6" width="138" height="120" rx="6" fill="rgba(192,132,252,0.1)" stroke="var(--chalk-purple)" stroke-width="1.2" />
             <text x="255" y="21" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-purple); font-size:9.3px; font-weight:900;">替換正極：Pt / C 棒</text>
-            <rect x="206" y="54" width="98" height="52" rx="3" fill="rgba(56,189,248,0.22)" stroke="var(--text-sub)" stroke-width="1" />
-            <!-- Pt / C 棒核心 -->
+            <rect x="198" y="54" width="114" height="52" rx="3" fill="rgba(56,189,248,0.22)" stroke="var(--text-sub)" stroke-width="1" />
             <rect x="247" y="28" width="16" height="68" fill="#64748b" stroke="var(--chalk-purple)" stroke-width="1.2" />
-            <!-- 外層析出紅褐色 Cu 鍍層 -->
-            <rect x="244" y="56" width="22" height="42" rx="2" fill="none" stroke="var(--chalk-orange)" stroke-width="2.4" stroke-dasharray="3,1.5" />
+            <rect x="244" y="56" width="22" height="42" rx="2" fill="rgba(253,186,116,0.16)" stroke="var(--chalk-orange)" stroke-width="2.4" stroke-dasharray="3,1.5" />
             <line x1="255" y1="24" x2="255" y2="62" stroke="var(--chalk-yellow)" stroke-width="1.5" marker-end="url(#arr-pt-yel)" />
             <text x="271" y="42" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9px;">2e⁻</text>
-            <text x="225" y="80" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">Cu²⁺</text>
-            <text x="285" y="88" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:8.2px; font-weight:900;">Cu 析出</text>
+            <text x="221" y="83" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">Cu²⁺</text>
+            <text x="289" y="86" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:8.2px; font-weight:900;">Cu 析出</text>
             <text x="255" y="119" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:9px; font-weight:900;">ΔE° 仍 ＝ 1.1 V！</text>
           </svg>
           <div class="diagram-caption">圖 4：正極只負責導電把 e⁻ 交給 Cu²⁺，換 Pt／C 棒反應式不變</div>
@@ -1102,7 +1126,7 @@
           "E. 電子可直接經由鹽橋中的 NaCl 水溶液由正極流回負極以形成完整迴路"
         ],
         answer: 4,
-        explanation: "【展氏新解解析】：<br>• 牢記展哥口訣：「<b>白日依山盡，鋅河入海流；欲窮千里目，更上層樓</b>」以及「<b>陽離子往正極</b>」。<br>• <b>電子只在外部金屬導線流動（負→正），絕不會進入水溶液或鹽橋</b>！鹽橋內部是靠陰、陽離子遷移來導電並平衡電荷。故錯誤選項為 E。"
+        explanation: "【展氏新解解析】：<br>• 牢記展哥口訣：「<b>白日依山盡，鋅河入海流；欲窮千里目，更上一層樓</b>」以及「<b>陽離子往正極</b>」。<br>• <b>電子只在外部金屬導線流動（負→正），絕不會進入水溶液或鹽橋</b>！鹽橋內部是靠陰、陽離子遷移來導電並平衡電荷。故錯誤選項為 E。"
       },
       {
         id: 2,
